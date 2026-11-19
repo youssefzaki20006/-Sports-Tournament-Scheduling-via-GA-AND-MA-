@@ -1,0 +1,80 @@
+{
+    "tournament_format": "round_robin",
+    "number_of_days": 11,
+    "teams": [
+        {
+            "team_id": 1,
+            "name": "Team 1"
+        },
+        {
+            "team_id": 2,
+            "name": "Team 2"
+        },
+        {
+            "team_id": 3,
+            "name": "Team 3"
+        },
+        {
+            "team_id": 4,
+            "name": "Team 4"
+        },
+        {
+            "team_id": 5,
+            "name": "Team 5"
+        },
+        {
+            "team_id": 6,
+            "name": "Team 6"
+        },
+        {
+            "team_id": 7,
+            "name": "Team 7"
+        },
+        {
+            "team_id": 8,
+            "name": "Team 8"
+        },
+        {
+            "team_id": 9,
+            "name": "Team 9"
+        },
+        {
+            "team_id": 10,
+            "name": "Team 10"
+        },
+        {
+            "team_id": 11,
+            "name": "Team 11"
+        },
+        {
+            "team_id": 12,
+            "name": "Team 12"
+        }
+    ],
+    "venues": [
+        {
+            "venue_id": 1,
+            "name": "Venue 1"
+        },
+        {
+            "venue_id": 2,
+            "name": "Venue 2"
+        },
+        {
+            "venue_id": 3,
+            "name": "Venue 3"
+        }
+    ],
+    "time_slots": [
+        {
+            "slot_id": 1,
+            "start_time": "12:00",
+            "end_time": "14:00"
+        },
+        {
+            "slot_id": 2,
+            "start_time": "15:00",
+            "end_time": "17:00"
+        }
+    ]
+}
