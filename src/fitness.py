@@ -7,7 +7,6 @@ from src.constraints import (
 )
 
 
-# Penalty weights
 VENUE_WEIGHT = 100
 TEAM_WEIGHT = 100
 REST_WEIGHT = 10
