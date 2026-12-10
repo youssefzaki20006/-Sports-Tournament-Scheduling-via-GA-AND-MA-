@@ -1,20 +1,3 @@
-"""
-experiments.py
-
-Runs the experiments for the report and saves the results as CSV files
-in the results/ folder. Use results.py afterwards to make the graphs.
-
-Part 1, COMPARISON: circle baseline, random baseline, GA and MA
-            on three tournaments (8, 12 and 20 teams), 5 seeds each.
-Part 2, SWEEP: changes ONE GA/MA setting at a time (population size,
-            mutation rate, elitism) on the 12-team tournament.
-
-Run from the project root:
-    python -m src.experiments              # both parts
-    python -m src.experiments comparison   # only part 1
-    python -m src.experiments sweep        # only part 2
-"""
-
 import csv
 import os
 import sys
@@ -30,8 +13,6 @@ from src.fitness import evaluate_schedule
 from src.ga import run_ga
 from src.ma import run_ma
 
-
-# ---------- SETTINGS (change these here, not in the logic below) ----------
 RESULTS_DIR = "results"
 
 TOURNAMENTS = [
@@ -42,7 +23,6 @@ TOURNAMENTS = [
 SWEEP_TOURNAMENT = "data/tournament_12.json"
 SEEDS = [1, 2, 3, 4, 5]
 
-# Default GA/MA settings, used everywhere except where a sweep changes one value.
 DEFAULT_SETTINGS = {
     "population_size": 50,
     "generations": 100,
@@ -56,12 +36,7 @@ SWEEP_VALUES = {
     "elite_size": [0, 2, 5],
 }
 
-
 def run_method(method, config, matches, seed, settings):
-    """
-    Runs one method once and returns its penalty, fitness, time,
-    and history (best fitness after each generation; empty for baselines).
-    """
     history = []
 
     if method == "circle_baseline":
@@ -80,14 +55,12 @@ def run_method(method, config, matches, seed, settings):
         elapsed = time.perf_counter() - start
 
     elif method == "ga":
-        # run_ga does its own timing
         result = run_ga(matches, config, seed=seed, **settings)
         schedule = result["best_schedule"]
         elapsed = result["time"]
         history = result["history"]
 
     elif method == "ma":
-        # run_ma does its own timing
         result = run_ma(matches, config, seed=seed, **settings)
         schedule = result["best_schedule"]
         elapsed = result["time"]
@@ -105,9 +78,7 @@ def run_method(method, config, matches, seed, settings):
         "history": history,
     }
 
-
 def write_csv(filename, rows):
-    """Saves a list of dictionaries as a CSV file in the results folder."""
     if not rows:
         return
 
@@ -121,9 +92,7 @@ def write_csv(filename, rows):
 
     print(f"Saved {path} ({len(rows)} rows)")
 
-
 def run_comparison():
-    """Part 1: every method on every tournament, with every seed."""
     print("\n=== PART 1: COMPARISON ===")
 
     methods = ["circle_baseline", "random_baseline", "ga", "ma"]
@@ -168,9 +137,7 @@ def run_comparison():
     write_csv("comparison.csv", summary_rows)
     write_csv("history.csv", history_rows)
 
-
 def run_sweeps():
-    """Part 2: change one GA/MA setting at a time on the 12-team tournament."""
     print("\n=== PART 2: SETTING SWEEPS ===")
 
     config = load_config(SWEEP_TOURNAMENT)
@@ -205,7 +172,6 @@ def run_sweeps():
 
     write_csv("sweep.csv", rows)
 
-
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "all"
 
@@ -216,7 +182,6 @@ def main():
         run_sweeps()
 
     print("\nDone. Next step: python -m src.results")
-
 
 if __name__ == "__main__":
     main()

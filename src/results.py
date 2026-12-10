@@ -1,23 +1,11 @@
-"""
-results.py
-
-Reads the CSV files made by experiments.py and creates:
-- results/summary.csv      average results per method and tournament
-- results/plots/*.png      graphs for the report
-
-Run from the project root, AFTER experiments.py:
-    python -m src.results
-"""
-
 import csv
 import os
 import statistics
 from collections import defaultdict
 
 import matplotlib
-matplotlib.use("Agg")  # save images to files, no windows
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-
 
 RESULTS_DIR = "results"
 PLOTS_DIR = os.path.join(RESULTS_DIR, "plots")
@@ -29,31 +17,24 @@ METHOD_LABELS = {
     "ma": "MA",
 }
 
-
 def read_csv(filename):
     path = os.path.join(RESULTS_DIR, filename)
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
-
 def mean(values):
     return sum(values) / len(values)
-
 
 def stdev(values):
     return statistics.stdev(values) if len(values) > 1 else 0.0
 
-
 def group(rows, *keys):
-    """Groups rows by the given column names. Returns {(value1, value2...): [rows]}."""
     groups = defaultdict(list)
     for row in rows:
         groups[tuple(row[k] for k in keys)].append(row)
     return groups
 
-
 def make_summary(rows):
-    """Average and spread (standard deviation) per tournament and method."""
     summary = []
 
     for (tournament, method), items in group(rows, "tournament", "method").items():
@@ -89,18 +70,14 @@ def make_summary(rows):
 
     return summary
 
-
 def find(summary, tournament, method):
     for row in summary:
         if row["tournament"] == tournament and row["method"] == method:
             return row
     return None
 
-
 def tournament_label(name):
-    """tournament_12 -> '12 teams'"""
     return name.split("_")[-1] + " teams"
-
 
 def save(fig, filename):
     path = os.path.join(PLOTS_DIR, filename)
@@ -109,9 +86,7 @@ def save(fig, filename):
     plt.close(fig)
     print(f"Saved {path}")
 
-
 def plot_penalty_bars(summary):
-    """Average penalty per method, for each tournament. Lower is better."""
     tournaments = list(dict.fromkeys(s["tournament"] for s in summary))
     methods = ["circle_baseline", "random_baseline", "ga", "ma"]
     width = 0.2
@@ -137,9 +112,7 @@ def plot_penalty_bars(summary):
     ax.legend()
     save(fig, "penalty_comparison.png")
 
-
 def plot_time_bars(summary):
-    """Average run time for GA and MA. Baselines are skipped because they are almost instant."""
     tournaments = list(dict.fromkeys(s["tournament"] for s in summary))
     methods = ["ga", "ma"]
     width = 0.35
@@ -158,12 +131,7 @@ def plot_time_bars(summary):
     ax.legend()
     save(fig, "time_comparison.png")
 
-
 def plot_convergence(history):
-    """
-    One separate figure per tournament and method (GA and MA).
-    Thin lines are single seeds, the thick line is the average.
-    """
     for (tournament,), items in group(history, "tournament").items():
         for method in ["ga", "ma"]:
             method_rows = [r for r in items if r["method"] == method]
@@ -189,9 +157,7 @@ def plot_convergence(history):
 
             save(fig, f"convergence_{method}_{tournament}.png")
 
-
 def plot_sweeps(sweep_rows):
-    """One figure per setting: penalty of GA and MA as that setting changes."""
     for (parameter,), items in group(sweep_rows, "parameter").items():
         fig, ax = plt.subplots(figsize=(7, 5))
 
@@ -215,7 +181,6 @@ def plot_sweeps(sweep_rows):
         ax.legend()
         save(fig, f"sweep_{parameter}.png")
 
-
 def main():
     os.makedirs(PLOTS_DIR, exist_ok=True)
 
@@ -232,7 +197,6 @@ def main():
         plot_sweeps(read_csv("sweep.csv"))
     else:
         print("sweep.csv not found; skipping sweep plots. Run experiments.py sweep first.")
-
 
 if __name__ == "__main__":
     main()
