@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main():
 
-    # 1. Program arguments
+    
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
@@ -34,6 +34,29 @@ def main():
     parser.add_argument("--generations", type=int, default=100)
     parser.add_argument("--mutation", type=float, default=0.1)
     parser.add_argument("--crossover", type=float, default=0.8)
+    parser.add_argument(
+        "--selection-method",
+        choices=["tournament", "roulette"],
+        default="tournament"
+    )
+
+    parser.add_argument(
+        "--crossover-method",
+        choices=["uniform", "single_point"],
+        default="uniform"
+    )
+
+    parser.add_argument(
+        "--mutation-method",
+        choices=["hybrid", "swap", "move"],
+        default="hybrid"
+    )
+
+    parser.add_argument(
+        "--elite-size",
+        type=int,
+        default=2
+    )
     parser.add_argument("--ls-iterations", type=int, default=50)
     parser.add_argument("--ls-individuals", type=int, default=3)
     parser.add_argument("--seed", type=int, default=42)
@@ -43,8 +66,14 @@ def main():
     )
 
     args = parser.parse_args()
+    
+    if args.population < 1:
+        parser.error("Population must be positive.")
 
-    # 2. Load configuration
+    if not 0 <= args.elite_size < args.population:
+      parser.error("Elite size must be between 0 and population - 1.")
+
+    
     config = load_config(args.config)
     matches = generate_round_robin(config.teams)
 
@@ -52,7 +81,7 @@ def main():
     print("Matches:", len(matches))
     print("Days:", config.number_of_days)
 
-    # 3. Circle Baseline
+    
     start = perf_counter()
 
     circle = generate_circle_baseline(
@@ -64,7 +93,7 @@ def main():
 
     circle_time = perf_counter() - start
 
-    # 4. Random Baseline
+    
     start = perf_counter()
 
     random_schedule = generate_random_baseline(
@@ -77,23 +106,27 @@ def main():
 
     random_time = perf_counter() - start
 
-    # 5. Shared algorithm parameters
+    
     parameters = {
-        "population_size": args.population,
-        "generations": args.generations,
-        "mutation_rate": args.mutation,
-        "crossover_rate": args.crossover,
-        "seed": args.seed
+    "population_size": args.population,
+    "generations": args.generations,
+    "mutation_rate": args.mutation,
+    "crossover_rate": args.crossover,
+    "seed": args.seed,
+    "selection_method": args.selection_method,
+    "crossover_method": args.crossover_method,
+    "mutation_method": args.mutation_method,
+    "elite_size": args.elite_size
     }
 
-    # 6. Genetic Algorithm
+    
     ga_result = run_ga(
         matches,
         config,
         **parameters
     )
 
-    # 7. Memetic Algorithm
+    
     ma_result = run_ma(
         matches,
         config,
@@ -102,7 +135,7 @@ def main():
         ls_individuals=args.ls_individuals
     )
 
-    # 8. Collect schedules
+    
     results = {
         "Circle": (circle, circle_time),
         "Random": (random_schedule, random_time),
@@ -116,13 +149,13 @@ def main():
         )
     }
 
-    # 9. Create output directory
+    
     output_dir = Path(args.output)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     comparison = {}
 
-    # 10. Evaluate and validate all schedules
+    
     for name, (schedule, elapsed) in results.items():
 
         metrics = evaluate_schedule(
@@ -158,7 +191,7 @@ def main():
         print("Conflict Groups:", len(conflicts))
         print(f"Execution Time: {elapsed:.4f}s")
 
-        # Save tournament
+        
         save_tournament(
             config,
             matches,
@@ -166,7 +199,7 @@ def main():
             str(output_dir / f"{name.lower()}_tournament.json")
         )
 
-    # 11. Save comparison results
+    
     save_json(
         {
             "parameters": vars(args),
@@ -175,7 +208,7 @@ def main():
         output_dir / "comparison.json"
     )
 
-    # 12. Save fitness history
+    
     save_json(
         {
             "GA": ga_result["history"],

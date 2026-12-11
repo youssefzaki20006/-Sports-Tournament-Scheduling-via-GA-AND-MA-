@@ -21,18 +21,18 @@ def evaluate_schedule(matches, schedule, config):
     all constraint violations and fitness score.
     """
 
-    # 1. Count venue conflicts
+    
     venue_conflicts = count_venue_conflicts(
         schedule
     )
 
-    # 2. Count team conflicts
+    
     team_conflicts = count_team_conflicts(
         matches,
         schedule
     )
 
-    # 3. Count rest period violations
+    
     rest_violations = count_rest_violations(
         matches,
         schedule,
@@ -40,7 +40,7 @@ def evaluate_schedule(matches, schedule, config):
         MIN_REST_HOURS
     )
 
-    # 4. Calculate game time imbalance
+
     time_imbalance = calculate_time_imbalance(
         matches,
         schedule,
@@ -48,7 +48,7 @@ def evaluate_schedule(matches, schedule, config):
         config.time_slots
     )
 
-    # Calculate total penalty
+    
     penalty = (
         VENUE_WEIGHT * venue_conflicts
         + TEAM_WEIGHT * team_conflicts
@@ -56,7 +56,7 @@ def evaluate_schedule(matches, schedule, config):
         + BALANCE_WEIGHT * time_imbalance
     )
 
-    # Convert penalty into fitness
+    
     fitness = 1 / (1 + penalty)
 
     return {
