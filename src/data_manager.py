@@ -160,46 +160,28 @@ def save_config(config: TournamentConfig, file_path):
 
 
 def save_tournament(
-    config: TournamentConfig,
-    matches: list[Match],
-    schedule: Schedule,
-    file_path: str
-):
-    config.validate()
+        config: TournamentConfig,
+        matches: list[Match],
+        schedule: Schedule,
+        file_path: str
+    ):
+        config.validate()
 
-    tournament_data = {
-        "config": {
-            "teams": [
-                asdict(team)
-                for team in config.teams
+        tournament_data = {
+            "config": _config_to_dict(config),
+
+            "matches": [
+                asdict(match)
+                for match in matches
             ],
 
-            "venues": [
-                asdict(venue)
-                for venue in config.venues
+            "schedule": [
+                asdict(assignment)
+                for assignment in schedule.get_assignments()
             ],
+        }
 
-            "time_slots": [
-                asdict(slot)
-                for slot in config.time_slots
-            ],
-
-            "number_of_days": config.number_of_days,
-            "tournament_format": config.tournament_format,
-        },
-
-        "matches": [
-            asdict(match)
-            for match in matches
-        ],
-
-        "schedule": [
-            asdict(assignment)
-            for assignment in schedule.get_assignments()
-        ],
-    }
-
-    save_json(tournament_data, file_path)
+        save_json(tournament_data, file_path)
 
 
 

@@ -1,0 +1,20 @@
+{
+    "parameters": {
+        "population_size": 100,
+        "generations": 200,
+        "mutation_rate": 0.2,
+        "crossover_rate": 0.8
+    },
+    "results": {
+        "teams": 12,
+        "seed": 2027,
+        "algorithm": "GA_Tuned",
+        "venue_conflicts": 0,
+        "team_conflicts": 0,
+        "rest_violations": 77,
+        "time_imbalance": 12.0,
+        "penalty": 830.0,
+        "fitness": 0.0012033694344163659,
+        "execution_time": 8.05272912979126
+    }
+}

@@ -80,6 +80,20 @@ class TournamentConfig:
                     f"for slot {slot.slot_id}"
                 )
 
+        sorted_slots = sorted(
+            self.time_slots,
+            key=lambda slot: datetime.strptime(
+                slot.start_time, "%H:%M"
+            )
+        )
+
+        for first, second in zip(sorted_slots, sorted_slots[1:]):
+            first_end = datetime.strptime(first.end_time, "%H:%M")
+            second_start = datetime.strptime(second.start_time, "%H:%M")
+
+            if second_start < first_end:
+                raise ValueError("Time slots must not overlap")
+        
         if self.number_of_days < 1:
             raise ValueError("Number of days must be positive")
 
