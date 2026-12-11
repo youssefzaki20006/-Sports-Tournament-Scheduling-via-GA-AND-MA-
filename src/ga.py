@@ -5,8 +5,12 @@ from src.fitness import calculate_fitness
 from src.operators import (
     create_population,
     tournament_selection,
+    roulette_wheel_selection,
     crossover,
+    single_point_crossover,
     mutate,
+    swap_mutation,
+    move_mutation,
 )
 
 
@@ -18,13 +22,36 @@ def run_ga(
     mutation_rate=0.1,
     crossover_rate=0.8,
     elite_size=2,
-    seed=None
+    seed=None,
+    selection_method="tournament",
+    crossover_method="uniform",
+    mutation_method="hybrid"
 ):
 
     start_time = time.time()
 
     rng = random.Random(seed)
 
+    selection_methods = {
+        "tournament": tournament_selection,
+        "roulette": roulette_wheel_selection
+    }
+
+    crossover_methods = {
+        "uniform": crossover,
+        "single_point": single_point_crossover
+    }
+
+    mutation_methods = {
+        "hybrid": mutate,
+        "swap": swap_mutation,
+        "move": move_mutation
+    }
+
+    select_parent = selection_methods[selection_method]
+    apply_crossover = crossover_methods[crossover_method]
+    apply_mutation = mutation_methods[mutation_method]
+    
     population = create_population(
         matches, config, population_size, rng
     )
@@ -67,15 +94,15 @@ def run_ga(
 
         while len(new_population) < population_size:
 
-            parent1 = tournament_selection(population, fitnesses, rng)
-            parent2 = tournament_selection(population, fitnesses, rng)
+            parent1 = select_parent(population, fitnesses, rng)
+            parent2 = select_parent(population, fitnesses, rng)
 
             if rng.random() < crossover_rate:
-                child = crossover(parent1, parent2, matches, rng)
+                child = apply_crossover(parent1, parent2, matches, rng)
             else:
                 child = parent1.clone()
 
-            child = mutate(child, config, mutation_rate, rng)
+            child = apply_mutation(child, config, mutation_rate, rng)
 
             new_population.append(child)
 
