@@ -1,202 +1,417 @@
 import csv
-import os
-import statistics
-from collections import defaultdict
+import json
+from pathlib import Path
+from statistics import mean
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-RESULTS_DIR = "results"
-PLOTS_DIR = os.path.join(RESULTS_DIR, "plots")
+
+ROOT = Path(__file__).resolve().parent.parent
+
+RESULTS_DIR = ROOT / "results"
+EXPERIMENTS_DIR = RESULTS_DIR / "experiments"
+FINAL_DIR = RESULTS_DIR / "final_experiments"
+PLOTS_DIR = RESULTS_DIR / "plots"
 
 METHOD_LABELS = {
-    "circle_baseline": "Circle baseline",
-    "random_baseline": "Random baseline",
-    "ga": "GA",
-    "ma": "MA",
+    "Circle": "Circle Baseline",
+    "Random": "Random Baseline",
+    "GA": "GA",
+    "MA": "MA"
 }
 
-def read_csv(filename):
-    path = os.path.join(RESULTS_DIR, filename)
+COLORS = {
+    "Circle": "#64748b",
+    "Random": "#ef4444",
+    "GA": "#2563eb",
+    "MA": "#16a34a"
+}
+
+SEEDS = [42, 123, 2026]
+TEAM_SIZES = [8, 12, 20]
+
+def read_csv(path):
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
-def mean(values):
-    return sum(values) / len(values)
 
-def stdev(values):
-    return statistics.stdev(values) if len(values) > 1 else 0.0
+def read_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+    
 
-def group(rows, *keys):
-    groups = defaultdict(list)
-    for row in rows:
-        groups[tuple(row[k] for k in keys)].append(row)
-    return groups
-
-def make_summary(rows):
-    summary = []
-
-    for (tournament, method), items in group(rows, "tournament", "method").items():
-        penalties = [float(r["penalty"]) for r in items]
-        fitnesses = [float(r["fitness"]) for r in items]
-        times = [float(r["time"]) for r in items]
-
-        summary.append({
-            "tournament": tournament,
-            "method": method,
-            "runs": len(items),
-            "mean_penalty": mean(penalties),
-            "std_penalty": stdev(penalties),
-            "mean_fitness": mean(fitnesses),
-            "mean_time": mean(times),
-        })
-
-    os.makedirs(RESULTS_DIR, exist_ok=True)
-    path = os.path.join(RESULTS_DIR, "summary.csv")
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(summary[0].keys()))
-        writer.writeheader()
-        writer.writerows(summary)
-
-    print(f"Saved {path}\n")
-    print(f"{'tournament':<18}{'method':<18}{'penalty':>10}{'std':>8}{'fitness':>12}{'time(s)':>10}")
-    for s in summary:
-        print(
-            f"{s['tournament']:<18}{s['method']:<18}"
-            f"{s['mean_penalty']:>10.1f}{s['std_penalty']:>8.1f}"
-            f"{s['mean_fitness']:>12.6f}{s['mean_time']:>10.3f}"
-        )
-
-    return summary
-
-def find(summary, tournament, method):
+def find(summary, parameter, value, algorithm):
     for row in summary:
-        if row["tournament"] == tournament and row["method"] == method:
+        if (
+            row[parameter] == str(value)
+            and row["algorithm"] == algorithm
+        ):
             return row
-    return None
 
-def tournament_label(name):
-    return name.split("_")[-1] + " teams"
+    raise ValueError(
+        f"Missing result: {parameter}={value}, "
+        f"algorithm={algorithm}"
+    )
+
 
 def save(fig, filename):
-    path = os.path.join(PLOTS_DIR, filename)
+    PLOTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    path = PLOTS_DIR / filename
+
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
+
     print(f"Saved {path}")
 
 def plot_penalty_bars(summary):
-    tournaments = list(dict.fromkeys(s["tournament"] for s in summary))
-    methods = ["circle_baseline", "random_baseline", "ga", "ma"]
+    teams = sorted({
+        int(row["teams"]) for row in summary
+    })
+
+    methods = ["Circle", "Random", "GA", "MA"]
     width = 0.2
 
     fig, ax = plt.subplots(figsize=(10, 5))
 
     for i, method in enumerate(methods):
-        values = []
-        errors = []
-        for t in tournaments:
-            row = find(summary, t, method)
-            values.append(row["mean_penalty"])
-            errors.append(row["std_penalty"])
+        rows = [
+            find(summary, "teams", t, method)
+            for t in teams
+        ]
 
-        positions = [j + (i - 1.5) * width for j in range(len(tournaments))]
-        ax.bar(positions, values, width, yerr=errors, capsize=3,
-               label=METHOD_LABELS[method])
+        values = [
+            float(row["penalty_mean"])
+            for row in rows
+        ]
 
-    ax.set_xticks(range(len(tournaments)))
-    ax.set_xticklabels([tournament_label(t) for t in tournaments])
-    ax.set_ylabel("Penalty (lower is better)")
-    ax.set_title("Solution quality: average penalty over 5 seeds")
+        errors = [
+            float(row["penalty_std"])
+            for row in rows
+        ]
+
+        positions = [
+            j + (i - 1.5) * width
+            for j in range(len(teams))
+        ]
+
+        ax.bar(
+            positions,
+            values,
+            width,
+            yerr=errors,
+            capsize=4,
+            label=METHOD_LABELS[method],
+            color=COLORS[method]
+        )
+
+    ax.set_xticks(range(len(teams)))
+    ax.set_xticklabels([f"{t} teams" for t in teams])
+
+    ax.set_ylabel("Mean penalty (lower is better)")
+    ax.set_title("Solution Quality Comparison (3 Seeds)")
+
+    ax.grid(axis="y", alpha=0.2)
+    ax.set_axisbelow(True)
     ax.legend()
+
     save(fig, "penalty_comparison.png")
 
 def plot_time_bars(summary):
-    tournaments = list(dict.fromkeys(s["tournament"] for s in summary))
-    methods = ["ga", "ma"]
+    teams = sorted({
+        int(row["teams"]) for row in summary
+    })
+
+    methods = ["GA", "MA"]
     width = 0.35
 
     fig, ax = plt.subplots(figsize=(9, 5))
 
     for i, method in enumerate(methods):
-        values = [find(summary, t, method)["mean_time"] for t in tournaments]
-        positions = [j + (i - 0.5) * width for j in range(len(tournaments))]
-        ax.bar(positions, values, width, label=METHOD_LABELS[method])
+        rows = [
+            find(summary, "teams", t, method)
+            for t in teams
+        ]
 
-    ax.set_xticks(range(len(tournaments)))
-    ax.set_xticklabels([tournament_label(t) for t in tournaments])
-    ax.set_ylabel("Average execution time (seconds)")
-    ax.set_title("Execution time: GA vs MA")
+        values = [
+            float(row["execution_time_mean"])
+            for row in rows
+        ]
+
+        errors = [
+            float(row["execution_time_std"])
+            for row in rows
+        ]
+
+        positions = [
+            j + (i - 0.5) * width
+            for j in range(len(teams))
+        ]
+
+        ax.bar(
+            positions,
+            values,
+            width,
+            yerr=errors,
+            capsize=4,
+            label=METHOD_LABELS[method],
+            color=COLORS[method]
+        )
+
+    ax.set_xticks(range(len(teams)))
+    ax.set_xticklabels([f"{t} teams" for t in teams])
+
+    ax.set_ylabel("Mean execution time (seconds)")
+    ax.set_title("Execution Time: GA vs MA (3 Seeds)")
+
+    ax.grid(axis="y", alpha=0.2)
+    ax.set_axisbelow(True)
     ax.legend()
+
     save(fig, "time_comparison.png")
 
-def plot_convergence(history):
-    for (tournament,), items in group(history, "tournament").items():
-        for method in ["ga", "ma"]:
-            method_rows = [r for r in items if r["method"] == method]
+def plot_convergence():
 
-            fig, ax = plt.subplots(figsize=(8, 5))
+    for teams in TEAM_SIZES:
 
-            for (seed,), run_rows in group(method_rows, "seed").items():
-                run_rows.sort(key=lambda r: int(r["generation"]))
-                gens = [int(r["generation"]) for r in run_rows]
-                best = [float(r["best_fitness"]) for r in run_rows]
-                ax.plot(gens, best, linewidth=1, alpha=0.4)
+        for method in ["GA", "MA"]:
 
-            per_gen = group(method_rows, "generation")
-            gens_sorted = sorted(per_gen.keys(), key=lambda g: int(g[0]))
-            avg = [mean([float(r["best_fitness"]) for r in per_gen[g]]) for g in gens_sorted]
-            ax.plot([int(g[0]) for g in gens_sorted], avg,
-                    color="black", linewidth=2.5, label="average of seeds")
+            fig, ax = plt.subplots(figsize=(9, 5))
 
-            ax.set_title(f"{METHOD_LABELS[method]} progress on {tournament_label(tournament)}")
+            histories = []
+
+            for seed in SEEDS:
+
+                path = (
+                    EXPERIMENTS_DIR
+                    / f"size_{teams}_seed_{seed}"
+                    / "fitness_history.json"
+                )
+
+                history = read_json(path)[method]
+                histories.append(history)
+
+                generations = range(len(history))
+
+                ax.plot(
+                    generations,
+                    history,
+                    linewidth=1,
+                    alpha=0.4,
+                    label=f"Seed {seed}"
+                )
+
+            average_history = [
+                mean(values)
+                for values in zip(*histories)
+            ]
+
+            ax.plot(
+                range(len(average_history)),
+                average_history,
+                color=COLORS[method],
+                linewidth=2.5,
+                label="Mean fitness"
+            )
+
+            ax.set_title(
+                f"{method} Convergence ({teams} Teams)"
+            )
+
             ax.set_xlabel("Generation")
-            ax.set_ylabel("Best fitness so far (higher is better)")
+            ax.set_ylabel("Best fitness so far")
+
+            ax.grid(alpha=0.2)
             ax.legend()
 
-            save(fig, f"convergence_{method}_{tournament}.png")
+            save(
+                fig,
+                f"convergence_{method.lower()}_{teams}.png"
+            )
 
-def plot_sweeps(sweep_rows):
-    for (parameter,), items in group(sweep_rows, "parameter").items():
-        fig, ax = plt.subplots(figsize=(7, 5))
+def plot_sweeps():
 
-        for method in ["ga", "ma"]:
-            method_rows = [r for r in items if r["method"] == method]
-            values = sorted(set(float(r["value"]) for r in method_rows))
+    experiments = {
+        "population": ("population", "Population Size"),
+        "generations": ("generations", "Number of Generations"),
+        "mutation": ("mutation", "Mutation Rate"),
+        "local_search": ("ls_iterations", "Local Search Iterations"),
+        "selection_method": ("selection_method", "Parent Selection"),
+        "crossover_method": ("crossover_method", "Crossover Method"),
+        "mutation_method": ("mutation_method", "Mutation Method"),
+        "elite_size": ("elite_size", "Elite Size")
+    }
 
-            means = []
-            errors = []
-            for v in values:
-                penalties = [float(r["penalty"]) for r in method_rows if float(r["value"]) == v]
-                means.append(mean(penalties))
-                errors.append(stdev(penalties))
+    for experiment, (parameter, title) in experiments.items():
 
-            ax.errorbar(values, means, yerr=errors, marker="o", capsize=4,
-                        label=METHOD_LABELS[method])
+        summary = read_csv(
+            EXPERIMENTS_DIR / f"{experiment}_summary.csv"
+        )
 
-        ax.set_xlabel(parameter.replace("_", " "))
-        ax.set_ylabel("Penalty (lower is better)")
-        ax.set_title(f"Effect of {parameter.replace('_', ' ')} (12 teams)")
+        values = list(dict.fromkeys(
+            row[parameter] for row in summary
+        ))
+
+        fig, ax = plt.subplots(figsize=(9, 5))
+
+        width = 0.35
+
+        for i, method in enumerate(["GA", "MA"]):
+
+            rows = [
+                find(summary, parameter, value, method)
+                for value in values
+            ]
+
+            penalties = [
+                float(row["penalty_mean"])
+                for row in rows
+            ]
+
+            errors = [
+                float(row["penalty_std"])
+                for row in rows
+            ]
+
+            positions = [
+                j + (i - 0.5) * width
+                for j in range(len(values))
+            ]
+
+            ax.bar(
+                positions,
+                penalties,
+                width,
+                yerr=errors,
+                capsize=4,
+                label=METHOD_LABELS[method],
+                color=COLORS[method]
+            )
+
+        ax.set_xticks(range(len(values)))
+        ax.set_xticklabels([
+            value.replace("_", " ").title()
+            for value in values
+        ])
+
+        ax.set_xlabel(title)
+        ax.set_ylabel("Mean penalty (lower is better)")
+        ax.set_title(f"Effect of {title} (12 Teams, 3 Seeds)")
+
+        ax.grid(axis="y", alpha=0.2)
+        ax.set_axisbelow(True)
         ax.legend()
-        save(fig, f"sweep_{parameter}.png")
 
+        save(fig, f"sweep_{experiment}.png")
+        
+        
+def plot_final_comparison():
+
+    summary = read_csv(
+        FINAL_DIR / "final_summary.csv"
+    )
+
+    teams = sorted({
+        int(row["teams"]) for row in summary
+    })
+
+    methods = [
+        "GA_Default",
+        "GA_Tuned",
+        "MA_Default",
+        "MA_Tuned"
+    ]
+
+    colors = {
+        "GA_Default": "#93c5fd",
+        "GA_Tuned": "#2563eb",
+        "MA_Default": "#86efac",
+        "MA_Tuned": "#16a34a"
+    }
+
+    metrics = [
+        (
+            "penalty",
+            "Mean penalty (lower is better)",
+            "Solution Quality: Default vs Tuned"
+        ),
+        (
+            "execution_time",
+            "Mean execution time (seconds)",
+            "Execution Time: Default vs Tuned"
+        )
+    ]
+
+    for metric, ylabel, title in metrics:
+
+        fig, ax = plt.subplots(figsize=(10, 5))
+
+        width = 0.2
+
+        for i, method in enumerate(methods):
+
+            rows = [
+                find(summary, "teams", t, method)
+                for t in teams
+            ]
+
+            values = [
+                float(row[f"{metric}_mean"])
+                for row in rows
+            ]
+
+            errors = [
+                float(row[f"{metric}_std"])
+                for row in rows
+            ]
+
+            positions = [
+                j + (i - 1.5) * width
+                for j in range(len(teams))
+            ]
+
+            ax.bar(
+                positions,
+                values,
+                width,
+                yerr=errors,
+                capsize=4,
+                label=method.replace("_", " "),
+                color=colors[method]
+            )
+
+        ax.set_xticks(range(len(teams)))
+
+        ax.set_xticklabels([
+            f"{t} teams" for t in teams
+        ])
+
+        ax.set_ylabel(ylabel)
+        ax.set_title(title + " (3 Fresh Seeds)")
+
+        ax.grid(axis="y", alpha=0.2)
+        ax.set_axisbelow(True)
+        ax.legend()
+
+        save(fig, f"final_{metric}_comparison.png")
+        
+        
 def main():
-    os.makedirs(PLOTS_DIR, exist_ok=True)
-
-    comparison = read_csv("comparison.csv")
-    history = read_csv("history.csv")
-
-    summary = make_summary(comparison)
+    summary = read_csv(
+        EXPERIMENTS_DIR / "size_summary.csv"
+    )
 
     plot_penalty_bars(summary)
     plot_time_bars(summary)
-    plot_convergence(history)
+    plot_convergence()
+    plot_sweeps()
+    plot_final_comparison()
 
-    if os.path.exists(os.path.join(RESULTS_DIR, "sweep.csv")):
-        plot_sweeps(read_csv("sweep.csv"))
-    else:
-        print("sweep.csv not found; skipping sweep plots. Run experiments.py sweep first.")
+    print("\nAll plots saved successfully!")
+
 
 if __name__ == "__main__":
     main()
