@@ -1,0 +1,812 @@
+{
+    "config": {
+        "tournament_format": "round_robin",
+        "number_of_days": 11,
+        "teams": [
+            {
+                "team_id": 1,
+                "name": "Team 1"
+            },
+            {
+                "team_id": 2,
+                "name": "Team 2"
+            },
+            {
+                "team_id": 3,
+                "name": "Team 3"
+            },
+            {
+                "team_id": 4,
+                "name": "Team 4"
+            },
+            {
+                "team_id": 5,
+                "name": "Team 5"
+            },
+            {
+                "team_id": 6,
+                "name": "Team 6"
+            },
+            {
+                "team_id": 7,
+                "name": "Team 7"
+            },
+            {
+                "team_id": 8,
+                "name": "Team 8"
+            },
+            {
+                "team_id": 9,
+                "name": "Team 9"
+            },
+            {
+                "team_id": 10,
+                "name": "Team 10"
+            },
+            {
+                "team_id": 11,
+                "name": "Team 11"
+            },
+            {
+                "team_id": 12,
+                "name": "Team 12"
+            }
+        ],
+        "venues": [
+            {
+                "venue_id": 1,
+                "name": "Venue 1"
+            },
+            {
+                "venue_id": 2,
+                "name": "Venue 2"
+            },
+            {
+                "venue_id": 3,
+                "name": "Venue 3"
+            }
+        ],
+        "time_slots": [
+            {
+                "slot_id": 1,
+                "start_time": "12:00",
+                "end_time": "14:00"
+            },
+            {
+                "slot_id": 2,
+                "start_time": "15:00",
+                "end_time": "17:00"
+            }
+        ]
+    },
+    "matches": [
+        {
+            "match_id": 1,
+            "team1_id": 1,
+            "team2_id": 2
+        },
+        {
+            "match_id": 2,
+            "team1_id": 1,
+            "team2_id": 3
+        },
+        {
+            "match_id": 3,
+            "team1_id": 1,
+            "team2_id": 4
+        },
+        {
+            "match_id": 4,
+            "team1_id": 1,
+            "team2_id": 5
+        },
+        {
+            "match_id": 5,
+            "team1_id": 1,
+            "team2_id": 6
+        },
+        {
+            "match_id": 6,
+            "team1_id": 1,
+            "team2_id": 7
+        },
+        {
+            "match_id": 7,
+            "team1_id": 1,
+            "team2_id": 8
+        },
+        {
+            "match_id": 8,
+            "team1_id": 1,
+            "team2_id": 9
+        },
+        {
+            "match_id": 9,
+            "team1_id": 1,
+            "team2_id": 10
+        },
+        {
+            "match_id": 10,
+            "team1_id": 1,
+            "team2_id": 11
+        },
+        {
+            "match_id": 11,
+            "team1_id": 1,
+            "team2_id": 12
+        },
+        {
+            "match_id": 12,
+            "team1_id": 2,
+            "team2_id": 3
+        },
+        {
+            "match_id": 13,
+            "team1_id": 2,
+            "team2_id": 4
+        },
+        {
+            "match_id": 14,
+            "team1_id": 2,
+            "team2_id": 5
+        },
+        {
+            "match_id": 15,
+            "team1_id": 2,
+            "team2_id": 6
+        },
+        {
+            "match_id": 16,
+            "team1_id": 2,
+            "team2_id": 7
+        },
+        {
+            "match_id": 17,
+            "team1_id": 2,
+            "team2_id": 8
+        },
+        {
+            "match_id": 18,
+            "team1_id": 2,
+            "team2_id": 9
+        },
+        {
+            "match_id": 19,
+            "team1_id": 2,
+            "team2_id": 10
+        },
+        {
+            "match_id": 20,
+            "team1_id": 2,
+            "team2_id": 11
+        },
+        {
+            "match_id": 21,
+            "team1_id": 2,
+            "team2_id": 12
+        },
+        {
+            "match_id": 22,
+            "team1_id": 3,
+            "team2_id": 4
+        },
+        {
+            "match_id": 23,
+            "team1_id": 3,
+            "team2_id": 5
+        },
+        {
+            "match_id": 24,
+            "team1_id": 3,
+            "team2_id": 6
+        },
+        {
+            "match_id": 25,
+            "team1_id": 3,
+            "team2_id": 7
+        },
+        {
+            "match_id": 26,
+            "team1_id": 3,
+            "team2_id": 8
+        },
+        {
+            "match_id": 27,
+            "team1_id": 3,
+            "team2_id": 9
+        },
+        {
+            "match_id": 28,
+            "team1_id": 3,
+            "team2_id": 10
+        },
+        {
+            "match_id": 29,
+            "team1_id": 3,
+            "team2_id": 11
+        },
+        {
+            "match_id": 30,
+            "team1_id": 3,
+            "team2_id": 12
+        },
+        {
+            "match_id": 31,
+            "team1_id": 4,
+            "team2_id": 5
+        },
+        {
+            "match_id": 32,
+            "team1_id": 4,
+            "team2_id": 6
+        },
+        {
+            "match_id": 33,
+            "team1_id": 4,
+            "team2_id": 7
+        },
+        {
+            "match_id": 34,
+            "team1_id": 4,
+            "team2_id": 8
+        },
+        {
+            "match_id": 35,
+            "team1_id": 4,
+            "team2_id": 9
+        },
+        {
+            "match_id": 36,
+            "team1_id": 4,
+            "team2_id": 10
+        },
+        {
+            "match_id": 37,
+            "team1_id": 4,
+            "team2_id": 11
+        },
+        {
+            "match_id": 38,
+            "team1_id": 4,
+            "team2_id": 12
+        },
+        {
+            "match_id": 39,
+            "team1_id": 5,
+            "team2_id": 6
+        },
+        {
+            "match_id": 40,
+            "team1_id": 5,
+            "team2_id": 7
+        },
+        {
+            "match_id": 41,
+            "team1_id": 5,
+            "team2_id": 8
+        },
+        {
+            "match_id": 42,
+            "team1_id": 5,
+            "team2_id": 9
+        },
+        {
+            "match_id": 43,
+            "team1_id": 5,
+            "team2_id": 10
+        },
+        {
+            "match_id": 44,
+            "team1_id": 5,
+            "team2_id": 11
+        },
+        {
+            "match_id": 45,
+            "team1_id": 5,
+            "team2_id": 12
+        },
+        {
+            "match_id": 46,
+            "team1_id": 6,
+            "team2_id": 7
+        },
+        {
+            "match_id": 47,
+            "team1_id": 6,
+            "team2_id": 8
+        },
+        {
+            "match_id": 48,
+            "team1_id": 6,
+            "team2_id": 9
+        },
+        {
+            "match_id": 49,
+            "team1_id": 6,
+            "team2_id": 10
+        },
+        {
+            "match_id": 50,
+            "team1_id": 6,
+            "team2_id": 11
+        },
+        {
+            "match_id": 51,
+            "team1_id": 6,
+            "team2_id": 12
+        },
+        {
+            "match_id": 52,
+            "team1_id": 7,
+            "team2_id": 8
+        },
+        {
+            "match_id": 53,
+            "team1_id": 7,
+            "team2_id": 9
+        },
+        {
+            "match_id": 54,
+            "team1_id": 7,
+            "team2_id": 10
+        },
+        {
+            "match_id": 55,
+            "team1_id": 7,
+            "team2_id": 11
+        },
+        {
+            "match_id": 56,
+            "team1_id": 7,
+            "team2_id": 12
+        },
+        {
+            "match_id": 57,
+            "team1_id": 8,
+            "team2_id": 9
+        },
+        {
+            "match_id": 58,
+            "team1_id": 8,
+            "team2_id": 10
+        },
+        {
+            "match_id": 59,
+            "team1_id": 8,
+            "team2_id": 11
+        },
+        {
+            "match_id": 60,
+            "team1_id": 8,
+            "team2_id": 12
+        },
+        {
+            "match_id": 61,
+            "team1_id": 9,
+            "team2_id": 10
+        },
+        {
+            "match_id": 62,
+            "team1_id": 9,
+            "team2_id": 11
+        },
+        {
+            "match_id": 63,
+            "team1_id": 9,
+            "team2_id": 12
+        },
+        {
+            "match_id": 64,
+            "team1_id": 10,
+            "team2_id": 11
+        },
+        {
+            "match_id": 65,
+            "team1_id": 10,
+            "team2_id": 12
+        },
+        {
+            "match_id": 66,
+            "team1_id": 11,
+            "team2_id": 12
+        }
+    ],
+    "schedule": [
+        {
+            "match_id": 1,
+            "day": 7,
+            "time_slot_id": 1,
+            "venue_id": 1
+        },
+        {
+            "match_id": 2,
+            "day": 10,
+            "time_slot_id": 1,
+            "venue_id": 1
+        },
+        {
+            "match_id": 3,
+            "day": 9,
+            "time_slot_id": 1,
+            "venue_id": 1
+        },
+        {
+            "match_id": 4,
+            "day": 1,
+            "time_slot_id": 1,
+            "venue_id": 1
+        },
+        {
+            "match_id": 5,
+            "day": 11,
+            "time_slot_id": 1,
+            "venue_id": 1
+        },
+        {
+            "match_id": 6,
+            "day": 6,
+            "time_slot_id": 1,
+            "venue_id": 1
+        },
+        {
+            "match_id": 7,
+            "day": 5,
+            "time_slot_id": 2,
+            "venue_id": 1
+        },
+        {
+            "match_id": 8,
+            "day": 4,
+            "time_slot_id": 2,
+            "venue_id": 1
+        },
+        {
+            "match_id": 9,
+            "day": 3,
+            "time_slot_id": 1,
+            "venue_id": 1
+        },
+        {
+            "match_id": 10,
+            "day": 2,
+            "time_slot_id": 2,
+            "venue_id": 2
+        },
+        {
+            "match_id": 11,
+            "day": 8,
+            "time_slot_id": 1,
+            "venue_id": 1
+        },
+        {
+            "match_id": 12,
+            "day": 5,
+            "time_slot_id": 2,
+            "venue_id": 3
+        },
+        {
+            "match_id": 13,
+            "day": 10,
+            "time_slot_id": 2,
+            "venue_id": 3
+        },
+        {
+            "match_id": 14,
+            "day": 4,
+            "time_slot_id": 2,
+            "venue_id": 2
+        },
+        {
+            "match_id": 15,
+            "day": 9,
+            "time_slot_id": 1,
+            "venue_id": 3
+        },
+        {
+            "match_id": 16,
+            "day": 6,
+            "time_slot_id": 2,
+            "venue_id": 3
+        },
+        {
+            "match_id": 17,
+            "day": 8,
+            "time_slot_id": 2,
+            "venue_id": 1
+        },
+        {
+            "match_id": 18,
+            "day": 2,
+            "time_slot_id": 1,
+            "venue_id": 3
+        },
+        {
+            "match_id": 19,
+            "day": 8,
+            "time_slot_id": 1,
+            "venue_id": 2
+        },
+        {
+            "match_id": 20,
+            "day": 1,
+            "time_slot_id": 1,
+            "venue_id": 2
+        },
+        {
+            "match_id": 21,
+            "day": 3,
+            "time_slot_id": 2,
+            "venue_id": 1
+        },
+        {
+            "match_id": 22,
+            "day": 4,
+            "time_slot_id": 2,
+            "venue_id": 3
+        },
+        {
+            "match_id": 23,
+            "day": 9,
+            "time_slot_id": 1,
+            "venue_id": 2
+        },
+        {
+            "match_id": 24,
+            "day": 3,
+            "time_slot_id": 2,
+            "venue_id": 2
+        },
+        {
+            "match_id": 25,
+            "day": 4,
+            "time_slot_id": 1,
+            "venue_id": 3
+        },
+        {
+            "match_id": 26,
+            "day": 2,
+            "time_slot_id": 2,
+            "venue_id": 1
+        },
+        {
+            "match_id": 27,
+            "day": 7,
+            "time_slot_id": 2,
+            "venue_id": 1
+        },
+        {
+            "match_id": 28,
+            "day": 1,
+            "time_slot_id": 1,
+            "venue_id": 3
+        },
+        {
+            "match_id": 29,
+            "day": 6,
+            "time_slot_id": 2,
+            "venue_id": 2
+        },
+        {
+            "match_id": 30,
+            "day": 11,
+            "time_slot_id": 1,
+            "venue_id": 2
+        },
+        {
+            "match_id": 31,
+            "day": 6,
+            "time_slot_id": 2,
+            "venue_id": 1
+        },
+        {
+            "match_id": 32,
+            "day": 7,
+            "time_slot_id": 2,
+            "venue_id": 2
+        },
+        {
+            "match_id": 33,
+            "day": 2,
+            "time_slot_id": 1,
+            "venue_id": 1
+        },
+        {
+            "match_id": 34,
+            "day": 4,
+            "time_slot_id": 1,
+            "venue_id": 2
+        },
+        {
+            "match_id": 35,
+            "day": 1,
+            "time_slot_id": 2,
+            "venue_id": 1
+        },
+        {
+            "match_id": 36,
+            "day": 3,
+            "time_slot_id": 2,
+            "venue_id": 3
+        },
+        {
+            "match_id": 37,
+            "day": 11,
+            "time_slot_id": 1,
+            "venue_id": 3
+        },
+        {
+            "match_id": 38,
+            "day": 5,
+            "time_slot_id": 2,
+            "venue_id": 2
+        },
+        {
+            "match_id": 39,
+            "day": 2,
+            "time_slot_id": 2,
+            "venue_id": 3
+        },
+        {
+            "match_id": 40,
+            "day": 8,
+            "time_slot_id": 2,
+            "venue_id": 2
+        },
+        {
+            "match_id": 41,
+            "day": 1,
+            "time_slot_id": 2,
+            "venue_id": 2
+        },
+        {
+            "match_id": 42,
+            "day": 6,
+            "time_slot_id": 1,
+            "venue_id": 3
+        },
+        {
+            "match_id": 43,
+            "day": 10,
+            "time_slot_id": 1,
+            "venue_id": 3
+        },
+        {
+            "match_id": 44,
+            "day": 5,
+            "time_slot_id": 1,
+            "venue_id": 1
+        },
+        {
+            "match_id": 45,
+            "day": 11,
+            "time_slot_id": 2,
+            "venue_id": 1
+        },
+        {
+            "match_id": 46,
+            "day": 1,
+            "time_slot_id": 2,
+            "venue_id": 3
+        },
+        {
+            "match_id": 47,
+            "day": 6,
+            "time_slot_id": 1,
+            "venue_id": 2
+        },
+        {
+            "match_id": 48,
+            "day": 11,
+            "time_slot_id": 2,
+            "venue_id": 2
+        },
+        {
+            "match_id": 49,
+            "day": 5,
+            "time_slot_id": 1,
+            "venue_id": 3
+        },
+        {
+            "match_id": 50,
+            "day": 10,
+            "time_slot_id": 2,
+            "venue_id": 1
+        },
+        {
+            "match_id": 51,
+            "day": 4,
+            "time_slot_id": 1,
+            "venue_id": 1
+        },
+        {
+            "match_id": 52,
+            "day": 11,
+            "time_slot_id": 2,
+            "venue_id": 3
+        },
+        {
+            "match_id": 53,
+            "day": 5,
+            "time_slot_id": 1,
+            "venue_id": 2
+        },
+        {
+            "match_id": 54,
+            "day": 10,
+            "time_slot_id": 2,
+            "venue_id": 2
+        },
+        {
+            "match_id": 55,
+            "day": 8,
+            "time_slot_id": 1,
+            "venue_id": 3
+        },
+        {
+            "match_id": 56,
+            "day": 9,
+            "time_slot_id": 2,
+            "venue_id": 1
+        },
+        {
+            "match_id": 57,
+            "day": 10,
+            "time_slot_id": 1,
+            "venue_id": 2
+        },
+        {
+            "match_id": 58,
+            "day": 7,
+            "time_slot_id": 1,
+            "venue_id": 3
+        },
+        {
+            "match_id": 59,
+            "day": 9,
+            "time_slot_id": 2,
+            "venue_id": 2
+        },
+        {
+            "match_id": 60,
+            "day": 3,
+            "time_slot_id": 1,
+            "venue_id": 3
+        },
+        {
+            "match_id": 61,
+            "day": 9,
+            "time_slot_id": 2,
+            "venue_id": 3
+        },
+        {
+            "match_id": 62,
+            "day": 3,
+            "time_slot_id": 1,
+            "venue_id": 2
+        },
+        {
+            "match_id": 63,
+            "day": 7,
+            "time_slot_id": 1,
+            "venue_id": 2
+        },
+        {
+            "match_id": 64,
+            "day": 8,
+            "time_slot_id": 2,
+            "venue_id": 3
+        },
+        {
+            "match_id": 65,
+            "day": 2,
+            "time_slot_id": 1,
+            "venue_id": 2
+        },
+        {
+            "match_id": 66,
+            "day": 7,
+            "time_slot_id": 2,
+            "venue_id": 3
+        }
+    ]
+}

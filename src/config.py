@@ -24,6 +24,8 @@ class TournamentConfig:
         rounds = n - 1 if n % 2 == 0 else n
         matches_per_round = n // 2
         capacity_per_day = len(self.venues) * len(self.time_slots)
+        if capacity_per_day == 0:
+            raise ValueError("At least one venue and time slot are required")    
         days_per_round = math.ceil(matches_per_round / capacity_per_day)
         return rounds * days_per_round
 
@@ -97,12 +99,21 @@ class TournamentConfig:
         if self.number_of_days < 1:
             raise ValueError("Number of days must be positive")
 
+        matches_per_team = len(self.teams) - 1
+        available_slots = self.number_of_days * len(self.time_slots)
+
+        if available_slots < matches_per_team:
+            raise ValueError(
+                "Not enough time slots for each team to play "
+                "all matches without conflicts"
+            )
+
         capacity = (
             self.number_of_days
             * len(self.venues)
             * len(self.time_slots)
         )
-
+    
         if capacity < self.total_matches():
             raise ValueError(
                 f"Not enough capacity: {self.total_matches()} matches "

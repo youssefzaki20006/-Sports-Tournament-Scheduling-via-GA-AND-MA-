@@ -13,7 +13,7 @@ class Schedule:
         return self._by_match.get(match_id)
     
     def get_assignments(self):
-            return list(self.assignments)
+        return list(self.assignments)
 
     def add_assignment(self, assignment: ScheduleAssignment):
 

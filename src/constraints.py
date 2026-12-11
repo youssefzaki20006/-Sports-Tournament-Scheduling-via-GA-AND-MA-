@@ -2,7 +2,7 @@
 from collections import defaultdict
 
 
-def count_venue_conflicts(matches, schedule):
+def count_venue_conflicts(schedule):
     """
     Count pairs of matches assigned to the same venue
     at the same day and time slot.

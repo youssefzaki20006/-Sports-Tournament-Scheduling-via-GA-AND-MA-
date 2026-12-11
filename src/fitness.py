@@ -23,7 +23,6 @@ def evaluate_schedule(matches, schedule, config):
 
     # 1. Count venue conflicts
     venue_conflicts = count_venue_conflicts(
-        matches,
         schedule
     )
 

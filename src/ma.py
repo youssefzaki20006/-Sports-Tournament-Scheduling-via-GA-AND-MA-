@@ -42,6 +42,27 @@ def run_ma(
 ):
     """Memetic Algorithm = GA + local search on the best individuals."""
 
+    if population_size < 1:
+        raise ValueError("Population size must be positive")
+
+    if generations < 0:
+        raise ValueError("Generations cannot be negative")
+
+    if not 0 <= mutation_rate <= 1:
+        raise ValueError("Mutation rate must be between 0 and 1")
+
+    if not 0 <= crossover_rate <= 1:
+        raise ValueError("Crossover rate must be between 0 and 1")
+
+    if not 0 <= elite_size < population_size:
+        raise ValueError("Invalid elite size")
+
+    if ls_iterations < 0:
+        raise ValueError("Local search iterations cannot be negative")
+
+    if not 0 <= ls_individuals <= population_size:
+        raise ValueError("Invalid number of local search individuals")
+    
     start_time = time.time()
 
     rng = random.Random(seed)
@@ -62,6 +83,15 @@ def run_ma(
         "move": move_mutation
     }
 
+    if selection_method not in selection_methods:
+        raise ValueError("Invalid selection method")
+
+    if crossover_method not in crossover_methods:
+        raise ValueError("Invalid crossover method")
+
+    if mutation_method not in mutation_methods:
+        raise ValueError("Invalid mutation method")
+    
     select_parent = selection_methods[selection_method]
     apply_crossover = crossover_methods[crossover_method]
     apply_mutation = mutation_methods[mutation_method]

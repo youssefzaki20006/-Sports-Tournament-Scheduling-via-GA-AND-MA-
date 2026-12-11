@@ -113,6 +113,9 @@ def mutate(schedule, config, mutation_rate, rng):
 
     assignments = mutant.get_assignments()
 
+    if not assignments:
+        return mutant
+
     if rng.random() < 0.5 and len(assignments) >= 2:
         a, b = rng.sample(assignments, 2)
 
@@ -166,7 +169,7 @@ def move_mutation(schedule, config, mutation_rate, rng):
         return mutant
 
     assignments = mutant.get_assignments()
-
+    
     if not assignments:
         return mutant
 
