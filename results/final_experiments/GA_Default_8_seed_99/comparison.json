@@ -1,0 +1,20 @@
+{
+    "parameters": {
+        "population_size": 50,
+        "generations": 100,
+        "mutation_rate": 0.1,
+        "crossover_rate": 0.8
+    },
+    "results": {
+        "teams": 8,
+        "seed": 99,
+        "algorithm": "GA_Default",
+        "venue_conflicts": 0,
+        "team_conflicts": 0,
+        "rest_violations": 33,
+        "time_imbalance": 8.0,
+        "penalty": 370.0,
+        "fitness": 0.0026954177897574125,
+        "execution_time": 0.8892645835876465
+    }
+}

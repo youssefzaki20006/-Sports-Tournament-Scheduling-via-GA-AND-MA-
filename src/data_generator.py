@@ -1,3 +1,4 @@
+import math
 from .config import TournamentConfig
 from .models import Team, Venue, TimeSlot
 
@@ -16,16 +17,21 @@ def generate_config(
 
     if num_teams < 2:
         raise ValueError("At least 2 teams are required")
-
+    
+    if extra_days < 0:
+        raise ValueError("Extra days cannot be negative")
+    
     if not 1 <= slots_per_day <= MAX_SLOTS_PER_DAY:
         raise ValueError(
             f"Slots per day must be between 1 and {MAX_SLOTS_PER_DAY}"
         )
 
     if num_venues is None:
-        num_venues = -(-(num_teams // 2) // slots_per_day)
+        matches_per_round = num_teams // 2
+        num_venues = math.ceil(matches_per_round / slots_per_day)
 
-    num_venues = max(1, num_venues)
+    if num_venues < 1:
+        raise ValueError("At least 1 venue is required")
 
     teams = [
         Team(i, f"Team {i}")

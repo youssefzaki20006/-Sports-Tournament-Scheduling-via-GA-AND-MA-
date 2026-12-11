@@ -1,0 +1,67 @@
+{
+    "parameters": {
+        "config": "C:\\Users\\yz\\Desktop\\-Sports-Tournament-Scheduling-via-GA-AND-MA-\\data\\tournament_8.json",
+        "population": 50,
+        "generations": 100,
+        "mutation": 0.1,
+        "crossover": 0.8,
+        "ls_iterations": 50,
+        "ls_individuals": 3,
+        "seed": 2026,
+        "output": "C:\\Users\\yz\\Desktop\\-Sports-Tournament-Scheduling-via-GA-AND-MA-\\results\\experiments\\size_8_seed_2026"
+    },
+    "results": {
+        "Circle": {
+            "venue_conflicts": 0,
+            "team_conflicts": 0,
+            "rest_violations": 42,
+            "time_imbalance": 14.0,
+            "penalty": 490.0,
+            "fitness": 0.002036659877800407,
+            "execution_time": 6.279999979597051e-05,
+            "validation_errors": [],
+            "conflicts": []
+        },
+        "Random": {
+            "venue_conflicts": 0,
+            "team_conflicts": 7,
+            "rest_violations": 36,
+            "time_imbalance": 18.0,
+            "penalty": 1150.0,
+            "fitness": 0.0008688097306689834,
+            "execution_time": 4.9199999921256676e-05,
+            "validation_errors": [],
+            "conflicts": [
+                "Team 2 plays matches [12, 13] at the same time (day 4, slot 2)",
+                "Team 3 plays matches [15, 17] at the same time (day 1, slot 1)",
+                "Team 3 plays matches [2, 18] at the same time (day 3, slot 2)",
+                "Team 4 plays matches [9, 14] at the same time (day 6, slot 2)",
+                "Team 5 plays matches [19, 23] at the same time (day 2, slot 1)",
+                "Team 5 plays matches [4, 24] at the same time (day 7, slot 1)",
+                "Team 6 plays matches [16, 27] at the same time (day 3, slot 1)"
+            ]
+        },
+        "GA": {
+            "venue_conflicts": 0,
+            "team_conflicts": 0,
+            "rest_violations": 31,
+            "time_imbalance": 8.0,
+            "penalty": 350.0,
+            "fitness": 0.002849002849002849,
+            "execution_time": 0.9112374782562256,
+            "validation_errors": [],
+            "conflicts": []
+        },
+        "MA": {
+            "venue_conflicts": 0,
+            "team_conflicts": 0,
+            "rest_violations": 29,
+            "time_imbalance": 8.0,
+            "penalty": 330.0,
+            "fitness": 0.0030211480362537764,
+            "execution_time": 3.326192617416382,
+            "validation_errors": [],
+            "conflicts": []
+        }
+    }
+}
