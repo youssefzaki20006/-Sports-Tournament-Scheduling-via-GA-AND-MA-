@@ -16,7 +16,7 @@ from src.local_search import hill_climbing
 
 
 def _rank(fitnesses):
-    """Return the indexes of the individuals, best first."""
+    
 
     return sorted(
         range(len(fitnesses)),
@@ -38,9 +38,10 @@ def run_ma(
     seed=None,
     selection_method="tournament",
     crossover_method="uniform",
-    mutation_method="hybrid"
+    mutation_method="hybrid",
+    ls_neighbourhood="swap"
 ):
-    """Memetic Algorithm = GA + local search on the best individuals."""
+    
 
     if population_size < 1:
         raise ValueError("Population size must be positive")
@@ -114,7 +115,8 @@ def run_ma(
 
         for i in _rank(fitnesses)[:ls_individuals]:
             population[i], fitnesses[i] = hill_climbing(
-                population[i], matches, config, rng, ls_iterations
+                population[i], matches, config, rng, ls_iterations,
+                ls_neighbourhood
             )
 
         ranked = _rank(fitnesses)
