@@ -1,2 +1,36 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Automatically normalize text files
+* text=auto
+
+# Source code
+*.py text eol=lf
+
+# Data files
+*.json text eol=lf
+*.csv text eol=lf
+
+# Documentation
+*.md text eol=lf
+*.txt text eol=lf
+
+# Configuration files
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary

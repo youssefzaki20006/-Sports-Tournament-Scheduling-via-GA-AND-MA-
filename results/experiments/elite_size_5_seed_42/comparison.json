@@ -1,0 +1,84 @@
+{
+    "parameters": {
+        "config": "C:\\Users\\yz\\Desktop\\-Sports-Tournament-Scheduling-via-GA-AND-MA-\\data\\tournament_12.json",
+        "population": 50,
+        "generations": 100,
+        "mutation": 0.1,
+        "crossover": 0.8,
+        "selection_method": "tournament",
+        "crossover_method": "uniform",
+        "mutation_method": "hybrid",
+        "elite_size": 5,
+        "ls_iterations": 50,
+        "ls_individuals": 3,
+        "seed": 42,
+        "output": "C:\\Users\\yz\\Desktop\\-Sports-Tournament-Scheduling-via-GA-AND-MA-\\results\\experiments\\elite_size_5_seed_42"
+    },
+    "results": {
+        "Circle": {
+            "venue_conflicts": 0,
+            "team_conflicts": 0,
+            "rest_violations": 110,
+            "time_imbalance": 22.0,
+            "penalty": 1210.0,
+            "fitness": 0.0008257638315441783,
+            "execution_time": 0.00014260000170907006,
+            "validation_errors": [],
+            "conflicts": []
+        },
+        "Random": {
+            "venue_conflicts": 0,
+            "team_conflicts": 22,
+            "rest_violations": 85,
+            "time_imbalance": 36.0,
+            "penalty": 3230.0,
+            "fitness": 0.00030950170225936243,
+            "execution_time": 8.789999992586672e-05,
+            "validation_errors": [],
+            "conflicts": [
+                "Team 1 plays matches [6, 8] at the same time (day 2, slot 1)",
+                "Team 1 plays matches [3, 11] at the same time (day 6, slot 2)",
+                "Team 2 plays matches [15, 16] at the same time (day 1, slot 1)",
+                "Team 2 plays matches [1, 18] at the same time (day 3, slot 1)",
+                "Team 2 plays matches [13, 21] at the same time (day 7, slot 1)",
+                "Team 3 plays matches [2, 12] at the same time (day 1, slot 2)",
+                "Team 3 plays matches [26, 28] at the same time (day 10, slot 1)",
+                "Team 4 plays matches [13, 35] at the same time (day 7, slot 1)",
+                "Team 5 plays matches [39, 43] at the same time (day 7, slot 2)",
+                "Team 5 plays matches [23, 40] at the same time (day 11, slot 2)",
+                "Team 7 plays matches [46, 52, 53] at the same time (day 4, slot 1)",
+                "Team 8 plays matches [17, 26] at the same time (day 10, slot 1)",
+                "Team 9 plays matches [8, 62] at the same time (day 2, slot 1)",
+                "Team 9 plays matches [27, 63] at the same time (day 5, slot 1)",
+                "Team 9 plays matches [42, 48] at the same time (day 8, slot 1)",
+                "Team 10 plays matches [49, 61] at the same time (day 8, slot 2)",
+                "Team 11 plays matches [29, 64] at the same time (day 5, slot 2)",
+                "Team 11 plays matches [20, 59] at the same time (day 6, slot 1)",
+                "Team 11 plays matches [10, 37] at the same time (day 10, slot 2)",
+                "Team 12 plays matches [38, 63] at the same time (day 5, slot 1)"
+            ]
+        },
+        "GA": {
+            "venue_conflicts": 0,
+            "team_conflicts": 0,
+            "rest_violations": 85,
+            "time_imbalance": 14.0,
+            "penalty": 920.0,
+            "fitness": 0.0010857763300760044,
+            "execution_time": 2.0584192276000977,
+            "validation_errors": [],
+            "conflicts": []
+        },
+        "MA": {
+            "venue_conflicts": 0,
+            "team_conflicts": 0,
+            "rest_violations": 70,
+            "time_imbalance": 12.0,
+            "penalty": 760.0,
+            "fitness": 0.001314060446780552,
+            "execution_time": 7.087624788284302,
+            "validation_errors": [],
+            "conflicts": []
+        }
+    }
+}

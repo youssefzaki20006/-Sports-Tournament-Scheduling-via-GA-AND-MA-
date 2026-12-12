@@ -13,7 +13,11 @@ DEFAULT_PARAMS = {
     "mutation": 0.1,
     "crossover": 0.8,
     "ls_iterations": 50,
-    "ls_individuals": 3
+    "ls_individuals": 3,
+    "selection_method": "tournament",
+    "crossover_method": "uniform",
+    "mutation_method": "hybrid",
+    "elite_size": 2
 }
 
 EXPERIMENTS = {
@@ -21,7 +25,21 @@ EXPERIMENTS = {
     "population": ("population", [20, 50, 100]),
     "generations": ("generations", [50, 100, 200]),
     "mutation": ("mutation", [0.05, 0.1, 0.2]),
-    "local_search": ("ls_iterations", [10, 50, 100])
+    "local_search": ("ls_iterations", [10, 50, 100]),
+
+    "selection_method": (
+        "selection_method", ["tournament", "roulette"]
+    ),
+
+    "crossover_method": (
+        "crossover_method", ["uniform", "single_point"]
+    ),
+
+    "mutation_method": (
+        "mutation_method", ["hybrid", "swap", "move"]
+    ),
+
+    "elite_size": ("elite_size", [0, 2, 5])
 }
 
 
@@ -61,6 +79,10 @@ def run_experiment(group, value, seed, params):
         "--crossover", str(params["crossover"]),
         "--ls-iterations", str(params["ls_iterations"]),
         "--ls-individuals", str(params["ls_individuals"]),
+        "--selection-method", params["selection_method"],
+        "--crossover-method", params["crossover_method"],
+        "--mutation-method", params["mutation_method"],
+        "--elite-size", str(params["elite_size"]),
         "--seed", str(seed),
         "--output", str(output)
     ]

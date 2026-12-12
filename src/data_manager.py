@@ -211,6 +211,7 @@ def load_tournament(file_path: str):
 
     matches = []
     match_ids = set()
+    team_pairs = set()
     team_ids = {team.team_id for team in config.teams}
 
     for item in matches_data:
@@ -250,11 +251,18 @@ def load_tournament(file_path: str):
             raise ValueError(
                 f"Match {match.match_id} contains an unknown team"
             )
+        
+        pair = tuple(sorted((match.team1_id, match.team2_id)))
 
+        if pair in team_pairs:
+            raise ValueError("Duplicate team pairing")
+
+        team_pairs.add(pair)
         match_ids.add(match.match_id)
         matches.append(match)
 
-  
+    if len(matches) != config.total_matches():
+        raise ValueError("Incorrect number of matches")
 
     schedule_data = raw["schedule"]
 
@@ -313,5 +321,7 @@ def load_tournament(file_path: str):
 
         schedule.add_assignment(assignment)
 
+    if len(schedule.get_assignments()) != len(matches):
+        raise ValueError("Schedule does not contain all matches")
 
     return config, matches, schedule
