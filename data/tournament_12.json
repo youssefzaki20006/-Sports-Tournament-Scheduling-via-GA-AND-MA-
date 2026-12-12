@@ -4,65 +4,65 @@
     "teams": [
         {
             "team_id": 1,
-            "name": "Team 1"
+            "name": "Real-Madrid"
         },
         {
             "team_id": 2,
-            "name": "Team 2"
+            "name": "Roma"
         },
         {
             "team_id": 3,
-            "name": "Team 3"
+            "name": "Chelsea"
         },
         {
             "team_id": 4,
-            "name": "Team 4"
+            "name": "PSG"
         },
         {
             "team_id": 5,
-            "name": "Team 5"
+            "name": "InterMilan"
         },
         {
             "team_id": 6,
-            "name": "Team 6"
+            "name": "City"
         },
         {
             "team_id": 7,
-            "name": "Team 7"
+            "name": "United"
         },
         {
             "team_id": 8,
-            "name": "Team 8"
+            "name": "B-Munich"
         },
         {
             "team_id": 9,
-            "name": "Team 9"
+            "name": "Arsenal"
         },
         {
             "team_id": 10,
-            "name": "Team 10"
+            "name": "Napoli"
         },
         {
             "team_id": 11,
-            "name": "Team 11"
+            "name": "Como"
         },
         {
             "team_id": 12,
-            "name": "Team 12"
+            "name": "FC-Porto"
         }
     ],
     "venues": [
         {
             "venue_id": 1,
-            "name": "Venue 1"
+            "name": "Allianz Arena"
         },
         {
             "venue_id": 2,
-            "name": "Venue 2"
+            "name": "Wembley Stadium"
         },
         {
             "venue_id": 3,
-            "name": "Venue 3"
+            "name": "Santiago Bernabeu"
         }
     ],
     "time_slots": [
