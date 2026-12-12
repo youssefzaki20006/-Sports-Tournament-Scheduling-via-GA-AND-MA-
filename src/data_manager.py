@@ -34,12 +34,14 @@ def save_json(data, file_path):
 
 def load_json(file_path):
     try:
-        with open(file_path, "r", encoding="utf-8") as file:
+        with open(file_path, "r", encoding="utf-8-sig") as file:
             return json.load(file)
 
     except json.JSONDecodeError as error:
         raise ValueError(
-            f"Invalid JSON file: {file_path}"
+            f"Invalid JSON file: {file_path} "
+            f"(line {error.lineno}, column {error.colno}: {error.msg}). "
+            "The file may be empty, cut off, or saved as HTML/text."
         ) from error
 
 
