@@ -3,10 +3,6 @@ from collections import defaultdict
 
 
 def count_venue_conflicts(schedule):
-    """
-    Count pairs of matches assigned to the same venue
-    at the same day and time slot.
-    """
 
     venue_usage = defaultdict(list)
 
@@ -32,10 +28,6 @@ def count_venue_conflicts(schedule):
 
 
 def count_team_conflicts(matches, schedule):
-    """
-    Count pairs of matches where the same team
-    plays in the same day and time slot.
-    """
 
     match_lookup = {
         match.match_id: match
@@ -76,9 +68,6 @@ def count_team_conflicts(matches, schedule):
 
 
 def _time_to_minutes(time_string):
-    """
-    Convert HH:MM into minutes.
-    """
 
     hours, minutes = map(int, time_string.split(":"))
 
@@ -91,10 +80,6 @@ def count_rest_violations(
     time_slots,
     min_rest_hours=24
 ):
-    """
-    Count consecutive matches where a team
-    gets less than the required rest period.
-    """
 
     match_lookup = {
         match.match_id: match
@@ -162,12 +147,6 @@ def calculate_time_imbalance(
     teams,
     time_slots
 ):
-    """
-    Measure how unevenly game times are distributed
-    among teams.
-
-    Lower values indicate better balance.
-    """
 
     if not time_slots or not teams:
         return 0
