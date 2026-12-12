@@ -1,11 +1,16 @@
+from pathlib import Path
+
 import streamlit as st
 import matplotlib.pyplot as plt
 
 from src.data_generator import generate_config
+from src.data_manager import load_config
 from src.match_generator import generate_round_robin
 from src.ga import run_ga
 from src.ma import run_ma
 from src.fitness import evaluate_schedule
+from src.baseline import generate_circle_baseline, generate_random_baseline
+from src import visualization as vis
 
 st.set_page_config(
     page_title="Sports Tournament Scheduler",
@@ -14,7 +19,8 @@ st.set_page_config(
 )
 
 def run_algorithms(matches, config, algorithm,
-                   parameters, ls_iterations, ls_individuals):
+                   parameters, ls_iterations, ls_individuals,
+                   ls_neighbourhood="swap"):
 
     results = {}
 
@@ -33,7 +39,8 @@ def run_algorithms(matches, config, algorithm,
             config,
             **parameters,
             ls_iterations=ls_iterations,
-            ls_individuals=ls_individuals
+            ls_individuals=ls_individuals,
+            ls_neighbourhood=ls_neighbourhood
         )
 
     return results
@@ -122,6 +129,61 @@ def plot_convergence(results):
     return fig
 
 
+def schedule_csv(rows):
+    """The schedule table as CSV text (for the download button)."""
+
+    import csv
+    import io
+
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=list(rows[0].keys()))
+    writer.writeheader()
+    writer.writerows(rows)
+
+    return buffer.getvalue()
+
+
+def build_comparison(saved_run):
+    """Baselines, GA and MA scored with the same fitness function."""
+
+    matches = saved_run["matches"]
+    config = saved_run["config"]
+    seed = saved_run["parameters"]["seed"]
+
+    schedules = {
+        "Circle baseline": generate_circle_baseline(
+            matches, config.venues, config.time_slots,
+            config.number_of_days
+        ),
+        "Random baseline": generate_random_baseline(
+            matches, config.venues, config.time_slots,
+            config.number_of_days, seed=seed
+        ),
+    }
+
+    times = {"Circle baseline": 0.0, "Random baseline": 0.0}
+
+    for method, result in saved_run["results"].items():
+        schedules[method] = result["best_schedule"]
+        times[method] = result["time"]
+
+    rows = []
+
+    for name, schedule in schedules.items():
+        metrics = evaluate_schedule(matches, schedule, config)
+        rows.append({
+            "Method": name,
+            "Venue Conflicts": metrics["venue_conflicts"],
+            "Team Conflicts": metrics["team_conflicts"],
+            "Rest Violations": metrics["rest_violations"],
+            "Time Imbalance": round(metrics["time_imbalance"], 1),
+            "Penalty": round(metrics["penalty"], 1),
+            "Time (s)": round(times[name], 3),
+        })
+
+    return rows
+
+
 st.title("🏆 Sports Tournament Scheduler")
 
 st.caption(
@@ -131,28 +193,14 @@ st.caption(
 
 st.sidebar.header("Tournament Configuration")
 
-num_teams = st.sidebar.number_input(
-    "Number of Teams",
-    min_value=2,
-    max_value=32,
-    value=8,
-    step=1
-)
-
-num_venues = st.sidebar.number_input(
-    "Number of Venues",
-    min_value=1,
-    max_value=16,
-    value=2,
-    step=1
-)
-
-slots_per_day = st.sidebar.number_input(
-    "Time Slots per Day",
-    min_value=1,
-    max_value=4,
-    value=2,
-    step=1
+config_source = st.sidebar.radio(
+    "Configuration Source",
+    ["Custom tournament", "Load dataset"],
+    help=(
+        "Custom: type the number of teams, venues and time slots. "
+        "Load dataset: use one of the ready-made JSON files in the "
+        "data folder."
+    )
 )
 
 tournament_format = st.sidebar.selectbox(
@@ -160,13 +208,60 @@ tournament_format = st.sidebar.selectbox(
     ["Round Robin"]
 )
 
-extra_days = st.sidebar.number_input(
-    "Extra Days",
-    min_value=0,
-    max_value=30,
-    value=0,
-    step=1
-)
+dataset_path = None
+
+if config_source == "Custom tournament":
+
+    num_teams = st.sidebar.number_input(
+        "Number of Teams",
+        min_value=2,
+        max_value=32,
+        value=8,
+        step=1
+    )
+
+    num_venues = st.sidebar.number_input(
+        "Number of Venues",
+        min_value=1,
+        max_value=16,
+        value=2,
+        step=1
+    )
+
+    slots_per_day = st.sidebar.number_input(
+        "Time Slots per Day",
+        min_value=1,
+        max_value=4,
+        value=2,
+        step=1
+    )
+
+    extra_days = st.sidebar.number_input(
+        "Extra Days",
+        min_value=0,
+        max_value=30,
+        value=0,
+        step=1
+    )
+
+else:
+
+    dataset_files = sorted(Path("data").glob("*.json"))
+
+    if not dataset_files:
+        st.sidebar.error("No JSON files were found in the data folder.")
+        st.stop()
+
+    dataset_path = st.sidebar.selectbox(
+        "Dataset",
+        dataset_files,
+        index=(
+            [f.stem for f in dataset_files].index("tournament_12")
+            if "tournament_12" in [f.stem for f in dataset_files]
+            else 0
+        ),
+        format_func=lambda path: path.stem
+    )
 
 st.sidebar.divider()
 
@@ -243,6 +338,7 @@ with st.sidebar.expander("Advanced Settings"):
     
 ls_iterations = 50
 ls_individuals = 3
+ls_neighbourhood = "swap"
 
 if algorithm in ["MA", "GA & MA"]:
 
@@ -263,7 +359,14 @@ if algorithm in ["MA", "GA & MA"]:
             value=3,
             step=1
         )
-        
+
+        ls_neighbourhood = st.selectbox(
+            "Local Search Move",
+            ["swap", "move", "mixed"],
+            help="swap = exchange two matches, move = move one match "
+                 "to a random slot, mixed = random choice of both"
+        )
+
 st.sidebar.divider()
 
 generate_button = st.sidebar.button(
@@ -273,14 +376,18 @@ generate_button = st.sidebar.button(
 )
 
 try:
-    config = generate_config(
-        num_teams=num_teams,
-        num_venues=num_venues,
-        slots_per_day=slots_per_day,
-        extra_days=extra_days
-    )
+    if dataset_path is not None:
+        config = load_config(dataset_path)
 
-except ValueError as e:
+    else:
+        config = generate_config(
+            num_teams=num_teams,
+            num_venues=num_venues,
+            slots_per_day=slots_per_day,
+            extra_days=extra_days
+        )
+
+except (ValueError, KeyError, OSError) as e:
     st.error(str(e))
     st.stop()
 
@@ -329,7 +436,8 @@ if generate_button:
             algorithm,
             parameters,
             ls_iterations,
-            ls_individuals
+            ls_individuals,
+            ls_neighbourhood
         )
         
     st.session_state["tournament_run"] = {
@@ -339,7 +447,8 @@ if generate_button:
         "parameters": parameters,
         "algorithm": algorithm,
         "ls_iterations": ls_iterations,
-        "ls_individuals": ls_individuals
+        "ls_individuals": ls_individuals,
+        "ls_neighbourhood": ls_neighbourhood
     }       
 
 if "tournament_run" in st.session_state:
@@ -425,7 +534,54 @@ if "tournament_run" in st.session_state:
             f"Total scheduled matches: {len(schedule_table)}"
         )
 
+        st.download_button(
+            "Download schedule (CSV)",
+            data=schedule_csv(schedule_table),
+            file_name=f"{method.lower()}_schedule.csv",
+            mime="text/csv",
+            key=f"download_{method}"
+        )
+
+        calendar_tab, team_tab = st.tabs(
+            ["📅 Calendar view", "👥 Team view"]
+        )
+
+        with calendar_tab:
+
+            fig = vis.plot_calendar(
+                saved_run["matches"],
+                schedule,
+                saved_run["config"],
+                f"{method} schedule (calendar)"
+            )
+
+            st.pyplot(fig)
+
+        with team_tab:
+
+            fig = vis.plot_team_view(
+                saved_run["matches"],
+                schedule,
+                saved_run["config"],
+                f"{method} schedule (matches per team)"
+            )
+
+            st.pyplot(fig)
+
         st.divider()
+
+    st.subheader("Comparison with the Baselines")
+
+    st.dataframe(
+        build_comparison(saved_run),
+        width="stretch",
+        hide_index=True
+    )
+
+    st.caption(
+        "All schedules are scored with the same fitness function. "
+        "Lower penalty is better."
+    )
 
     st.subheader("Fitness Convergence")
 
@@ -434,6 +590,19 @@ if "tournament_run" in st.session_state:
     st.pyplot(fig)
 
     plt.close(fig)
+
+    st.subheader("Separate Convergence Plots")
+
+    plot_columns = st.columns(len(saved_run["results"]))
+
+    for column, (method, result) in zip(
+        plot_columns, saved_run["results"].items()
+    ):
+        with column:
+            fig = plot_convergence({method: result})
+            fig.axes[0].set_title(f"{method} Fitness Convergence")
+            st.pyplot(fig)
+            plt.close(fig)
 
 else:
     st.info(
