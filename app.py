@@ -308,17 +308,27 @@ with st.sidebar.expander("Advanced Settings"):
 
     selection_method = st.selectbox(
         "Parent Selection",
-        ["tournament", "roulette"]
+        ["tournament", "roulette"],
+        help="How parents are chosen. tournament = pick 3 random "
+             "schedules and take the best one. roulette = chance of "
+             "being picked is proportional to fitness."
     )
 
     crossover_method = st.selectbox(
         "Crossover Method",
-        ["uniform", "single_point"]
+        ["uniform", "single_point"],
+        help="How two parents are combined. uniform = each match "
+             "copies its day, time and venue from a random parent. single_point = "
+             "the first part of the matches comes from one parent, "
+             "the rest from the other."
     )
 
     mutation_method = st.selectbox(
         "Mutation Method",
-        ["hybrid", "swap", "move"]
+        ["hybrid", "swap", "move"],
+        help="Random change applied to a child. swap = exchange two "
+             "matches. move = move one match to a random slot. "
+             "hybrid = randomly one of the two."
     )
 
     elite_size = st.number_input(
