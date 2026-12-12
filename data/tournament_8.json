@@ -4,45 +4,45 @@
     "teams": [
         {
             "team_id": 1,
-            "name": "Team 1"
+            "name": "RealMadrid"
         },
         {
             "team_id": 2,
-            "name": "Team 2"
+            "name": "Barcelona"
         },
         {
             "team_id": 3,
-            "name": "Team 3"
+            "name": "city"
         },
         {
             "team_id": 4,
-            "name": "Team 4"
+            "name": "united"
         },
         {
             "team_id": 5,
-            "name": "Team 5"
+            "name": "PSG"
         },
         {
             "team_id": 6,
-            "name": "Team 6"
+            "name": "ACMilan"
         },
         {
             "team_id": 7,
-            "name": "Team 7"
+            "name": "B-Munich"
         },
         {
             "team_id": 8,
-            "name": "Team 8"
+            "name": "Liverpool"
         }
     ],
     "venues": [
         {
             "venue_id": 1,
-            "name": "Venue 1"
+            "name": "Allianz Arena"
         },
         {
             "venue_id": 2,
-            "name": "Venue 2"
+            "name": "Wembley stadium"
         }
     ],
     "time_slots": [
