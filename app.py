@@ -130,7 +130,6 @@ def plot_convergence(results):
 
 
 def schedule_csv(rows):
-    """The schedule table as CSV text (for the download button)."""
 
     import csv
     import io
@@ -144,7 +143,7 @@ def schedule_csv(rows):
 
 
 def build_comparison(saved_run):
-    """Baselines, GA and MA scored with the same fitness function."""
+    
 
     matches = saved_run["matches"]
     config = saved_run["config"]
