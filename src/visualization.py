@@ -16,7 +16,7 @@ def _lookups(config):
 
 
 def _short(name):
-    # "Team 7" -> "T7" so the text fits inside the calendar cells
+    
     return name.replace("Team ", "T")
 
 
@@ -76,7 +76,7 @@ def plot_calendar(matches, schedule, config, title="Tournament calendar"):
                for s in config.time_slots for v in config.venues]
     days = list(range(1, config.number_of_days + 1))
 
-    # what is in each cell, and which teams play at each (day, slot)
+    
     cells = defaultdict(list)
     playing = defaultdict(list)
     for a in schedule.get_assignments():
@@ -135,7 +135,7 @@ def plot_team_view(matches, schedule, config, title="Schedule per team"):
     days = list(range(1, config.number_of_days + 1))
     team_ids = [t.team_id for t in config.teams]
 
-    games = defaultdict(list)    # (team, day) -> [(slot, opponent)]
+    games = defaultdict(list)    
     for a in schedule.get_assignments():
         m = match_lookup[a.match_id]
         games[(m.team1_id, a.day)].append((a.time_slot_id, m.team2_id))
